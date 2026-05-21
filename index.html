@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="medium">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Interaction Module</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <i class="fa-solid fa-language text-unc-red" style="font-size: 2rem;"></i>
+            <h1>Speech Interaction</h1>
+        </div>
+        <nav>
+            <button class="nav-btn active" data-target="home-page">Home</button>
+            <button class="nav-btn" data-target="history-page">History</button>
+            <button class="nav-btn" data-target="about-page">About</button>
+            <button class="nav-btn" data-target="help-page">Help</button>
+            <button class="nav-btn" data-target="settings-page">Settings</button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="card translation-panel">
+                <div class="language-selectors">
+                    <div class="lang-group">
+                        <label>Source</label>
+                        <select id="source-lang">
+                            <option value="bcl">Naga Bicol</option>
+                            <option value="en" selected>English</option>
+                        </select>
+                    </div>
+                    <button id="swap-lang-btn" class="icon-btn"><i class="fa-solid fa-right-left"></i></button>
+                    <div class="lang-group">
+                        <label>Target</label>
+                        <select id="target-lang">
+                            <option value="en">English</option>
+                            <option value="bcl" selected>Naga Bicol</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="interaction-area">
+                    <div class="mic-container">
+                        <button id="mic-btn" class="mic-button"><i class="fa-solid fa-microphone"></i></button>
+                        <div id="status-indicator" class="status">Ready</div>
+                        <div class="waveform hidden" id="waveform">
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-areas">
+                        <div class="text-box source-box">
+                            <textarea id="recognized-text" placeholder="Recognized or typed speech will appear here..."></textarea>
+                            <div class="confidence-score" id="confidence-display">Confidence: --%</div>
+                        </div>
+                        <div class="translate-action">
+                            <button id="translate-btn" class="primary-btn">Translate</button>
+                        </div>
+                        <div class="text-box target-box">
+                            <textarea id="translated-text" placeholder="Translation will appear here..." readonly></textarea>
+                            <div class="playback-controls">
+                                <button id="play-btn" class="icon-btn" title="Play"><i class="fa-solid fa-play"></i></button>
+                                <button id="pause-btn" class="icon-btn" title="Pause"><i class="fa-solid fa-pause"></i></button>
+                                <button id="resume-btn" class="icon-btn" title="Resume" style="display:none;"><i class="fa-solid fa-play-circle"></i></button>
+                                <button id="stop-btn" class="icon-btn" title="Stop"><i class="fa-solid fa-stop"></i></button>
+                                <button id="replay-btn" class="icon-btn" title="Replay"><i class="fa-solid fa-rotate-right"></i></button>
+                                
+                                <div class="speed-control">
+                                    <label for="speed-slider">Speed: <span id="speed-value">1.0x</span></label>
+                                    <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Page -->
+        <section id="history-page" class="page hidden">
+            <div class="card">
+                <h2>Translation History</h2>
+                <div class="history-controls">
+                    <input type="text" id="search-history" placeholder="Search history...">
+                    <select id="sort-history">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                    <button id="clear-history-btn" class="danger-btn">Clear All</button>
+                </div>
+                <div id="history-list" class="history-list">
+                    <!-- History items will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page hidden">
+            <div class="card">
+                <h2>About the Project</h2>
+                <div class="about-content">
+                    <h3>Project Overview</h3>
+                    <p>The Speech Interaction Module is a standalone subsystem of the Bicol ↔ English Translation System, developed as a senior capstone project for the University of Nueva Caceres.</p>
+                    <br>
+                    <h3>Objectives & Expected Outcomes</h3>
+                    <ul>
+                        <li>Develop a functional Speech-to-Text (STT) and Text-to-Speech (TTS) system.</li>
+                        <li>Enable real-time voice interaction allowing users to speak their input and receive audio translation feedback.</li>
+                        <li>Implement user-friendly playback controls to enhance pronunciation practice.</li>
+                        <li>Address the need for accessible Bicol-English educational tools.</li>
+                    </ul>
+                    <br>
+                    <h3>Technology Stack</h3>
+                    <p>Frontend: HTML5, CSS3, JavaScript (ES6), Web Speech API</p>
+                    <p>Backend: Supabase (PostgreSQL)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Page -->
+        <section id="help-page" class="page hidden">
+            <div class="card">
+                <h2>How to Use</h2>
+                <ol class="help-steps">
+                    <li>Select your <strong>source</strong> and <strong>target</strong> languages.</li>
+                    <li>Click the large <strong>microphone button</strong>.</li>
+                    <li><strong>Speak clearly</strong> into your microphone.</li>
+                    <li>Review the recognized text in the top box.</li>
+                    <li>Click <strong>Translate</strong> to process the text.</li>
+                    <li>Listen to the translated output automatically or use the <strong>playback controls</strong> below the translation.</li>
+                    <li>Review saved history in the <strong>History</strong> tab.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="settings-page" class="page hidden">
+            <div class="card">
+                <h2>Settings</h2>
+                <div class="settings-form">
+                    <div class="setting-group api-key-group">
+                        <label for="openai-api-key">OpenAI API Key (For Advanced AI Translation)</label>
+                        <input type="password" id="openai-api-key" placeholder="sk-..." autocomplete="off">
+                        <small>Required to achieve near Google Translate-level accuracy using GPT models.</small>
+                    </div>
+                    <div class="setting-group">
+                        <label for="dark-mode-toggle">Dark Mode</label>
+                        <label class="switch">
+                            <input type="checkbox" id="dark-mode-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label for="font-size-select">Font Size</label>
+                        <select id="font-size-select">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="default-speed">Default Speech Rate</label>
+                        <div>
+                            <input type="range" id="default-speed" min="0.5" max="2.0" step="0.1" value="1.0">
+                            <span id="default-speed-val">1.0x</span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label for="preferred-voice">Preferred Voice (English)</label>
+                        <select id="preferred-voice">
+                            <option value="default">System Default</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
